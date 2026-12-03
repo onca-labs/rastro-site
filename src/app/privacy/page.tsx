@@ -64,10 +64,13 @@ export default function PrivacyPage() {
           Fonts.
         </p>
         {GTM_ID ? (
-          <p>
+          <p id="cookies">
             We use Google Tag Manager and Google Analytics to understand how many people visit
-            and which pages they read. These set cookies in your browser. We don&apos;t use them
-            for advertising.
+            and which pages they read, but only if you allow it: the site asks on your first
+            visit, and nothing loads and no analytics cookie is set unless you choose
+            &ldquo;Allow analytics&rdquo;. One cookie remembers your answer for a year. Change it
+            any time with &ldquo;Cookie settings&rdquo; at the foot of every page; declining
+            deletes the analytics cookies. We don&apos;t use them for advertising.
           </p>
         ) : null}
         <p>

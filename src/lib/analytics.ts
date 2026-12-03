@@ -1,9 +1,10 @@
 /**
- * Analytics event helper for the GTM dataLayer (container loaded in
- * `src/app/layout.tsx` via NEXT_PUBLIC_GTM_ID).
+ * Analytics event helper for the GTM dataLayer. The container loads only
+ * after the visitor allows analytics (`src/components/ConsentManager.tsx`).
  *
- * GTM picks up the `dataLayer` array whether or not it has initialised yet,
- * so pushing before the container loads is safe — events queue and flush.
+ * Until then, pushes just sit in the page's in-memory `dataLayer`: nothing is
+ * sent and nothing is stored. If the visitor allows analytics later in the
+ * same page view, GTM processes the queue then, after consent.
  *
  * Conversion/event tracking is keyed on these event names and on element
  * `id` attributes (GTM click triggers). Treat both as a tracking contract:

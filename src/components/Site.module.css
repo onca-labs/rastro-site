@@ -88,15 +88,27 @@
 }
 
 .nav a,
-.footerCol a {
+.footerCol a,
+.footerButton {
   color: var(--ink-2);
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
 }
 
+/* "Cookie settings" is a button (it opens the banner), styled as a footer link. */
+.footerButton {
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
 .nav a:hover,
-.footerCol a:hover {
+.footerCol a:hover,
+.footerButton:hover {
   color: var(--ink);
 }
 

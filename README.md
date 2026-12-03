@@ -31,9 +31,9 @@ which redirects there once the custom domain is set)
   link their WebPage node to a BreadcrumbList; the noindex 404 also has a page graph.
 - **Rendered SEO checks**: `src/app/seo-rendering.test.tsx` checks every page
   for one H1, heading order, JSON-LD page URLs, and breadcrumb references.
-- **Homepage funnel**: product and early access, inventory features, workflow,
+- **Homepage funnel**: product and App Store download, inventory features, workflow,
   supply example, audience fit, privacy, guides, comparisons, FAQs, and a final
-  early-access CTA. The hero also links directly to the workflow.
+  App Store CTA. The hero also links directly to the workflow.
 - **Homepage content**: the supply graphic is an illustrative calculation, not a
   customer outcome. Keep numerical examples labeled and grounded in the app's
   supply logic; do not imply measured savings without evidence.
@@ -61,7 +61,9 @@ The same setup as `onca-labs` (oncalabs.io), adapted to Pages:
 - Next.js 15 App Router with `output: "export"`, React 19, TypeScript, Yarn 4.
 - Rastro brand tokens in `src/app/globals.css` (colors from the app's asset
   catalog, light only) + CSS Modules. No Tailwind.
-- GTM/GA4 via `@next/third-parties`, `TrackedLink` / `pushEvent` for events.
+- GTM/GA4 via `@next/third-parties`, loaded only after the visitor allows analytics in the
+  consent banner (`ConsentManager`, `src/lib/consent.ts`; the same pattern as oncahq.com).
+  `TrackedLink` / `pushEvent` for events.
 - Metadata, Open Graph, and `sitemap.xml`.
 
 ## Develop
@@ -83,8 +85,9 @@ URL without it. Nothing in the code is hardcoded to either.
 
 ### Configuration
 
-- **`GTM_ID`** repository variable: GTM container id. Unset means no GTM, and
-  `/privacy` then leaves out the analytics paragraph.
+- **`GTM_ID`** repository variable: GTM container id (`GTM-TNTPP4HR` since 2026-12-03).
+  Unset means no GTM and no consent banner, and `/privacy` then leaves out the analytics
+  paragraph and the footer its "Cookie settings" button.
   `gh variable set GTM_ID --body GTM-XXXXXXX`, then re-run the deploy.
 
 ### Custom domain: tryrastro.com
@@ -107,13 +110,13 @@ it, re-run the deploy so the base path and URLs follow.
 Pages serves static files only. No API routes (so no server-side forms like
 onca-hq's waitlist), no redirects from `next.config`, no custom headers (the
 `vercel.json` security headers the other sites use), and no image
-optimization. The early-access CTA is a `mailto:` link for that reason.
+optimization. Before launch the CTA was a `mailto:` for early access; since launch it links to the App Store listing.
 
 ## Analytics contract
 
 | Event | Fired when | Params |
 | --- | --- | --- |
-| `request_access` | an early-access CTA is clicked | `location` (`header`, `hero`, `footer_cta`, `guide_<slug>`) |
+| `download_click` | an App Store CTA is clicked | `location` (`header`, `hero`, `footer_cta`, `guide_<slug>`) |
 | `contact_click` | the support email is clicked | `location` |
 
 Anchor ids `top`, `features`, `how`, `who`, `compare`, `privacy-first`, `early-access` are asserted by

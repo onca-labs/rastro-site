@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 // GTM_ID is read at module-eval time, so each case stubs the env and
@@ -28,14 +28,18 @@ describe("PrivacyPage", () => {
     expect(screen.getByText(/rastro has no in-app purchases/i)).toBeInTheDocument();
   });
 
-  // The policy must describe what the site actually loads.
-  test("mentions Google Analytics only when GTM is configured", async () => {
+  // The policy must describe what the site actually loads, and the footer must offer a way to
+  // change the answer whenever the site asks for one.
+  test("mentions Google Analytics and cookie settings only when GTM is configured", async () => {
     vi.stubEnv("NEXT_PUBLIC_GTM_ID", "");
     await renderPrivacy();
     expect(screen.queryByText(/google analytics/i)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Cookie settings" })).toBeNull();
+    cleanup();
 
     vi.stubEnv("NEXT_PUBLIC_GTM_ID", "GTM-TEST123");
     await renderPrivacy();
-    expect(screen.getByText(/google analytics/i)).toBeInTheDocument();
+    expect(screen.getByText(/google analytics/i)).toHaveTextContent(/only if you allow it/i);
+    expect(screen.getByRole("button", { name: "Cookie settings" })).toBeInTheDocument();
   });
 });

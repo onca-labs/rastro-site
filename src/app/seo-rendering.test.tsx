@@ -40,6 +40,10 @@ describe("rendered SEO structure", () => {
     expect(graph.map((node: { "@type": string }) => node["@type"])).toEqual(
       expect.arrayContaining(["Organization", "WebSite", "MobileApplication"]),
     );
+    expect(graph.find((node: { "@type": string }) => node["@type"] === "MobileApplication")).toMatchObject({
+      downloadUrl: "https://apps.apple.com/app/id6822105135",
+      offers: { price: "0", priceCurrency: "USD" },
+    });
     if (path !== "/" && path !== "/404/") {
       const breadcrumb = graph.find((node: { "@type": string }) => node["@type"] === "BreadcrumbList");
       expect(page.breadcrumb["@id"]).toBe(breadcrumb["@id"]);
@@ -50,10 +54,10 @@ describe("rendered SEO structure", () => {
     }
   });
 
-  test("homepage offers a workflow path and ends with the early-access conversion", () => {
+  test("homepage offers a workflow path and ends with the App Store conversion", () => {
     const document = new DOMParser().parseFromString(renderToStaticMarkup(<Home />), "text/html");
     expect(document.querySelector('main section:first-child a[href="#how"]')).not.toBeNull();
     expect(document.querySelector("main > section:last-child")?.id).toBe("early-access");
-    expect(document.querySelector('#early-access a[href^="mailto:"]')).not.toBeNull();
+    expect(document.querySelector('#early-access a[href^="https://apps.apple.com/"]')).not.toBeNull();
   });
 });
