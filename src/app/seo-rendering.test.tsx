@@ -40,6 +40,10 @@ describe("rendered SEO structure", () => {
     expect(graph.map((node: { "@type": string }) => node["@type"])).toEqual(
       expect.arrayContaining(["Organization", "WebSite", "MobileApplication"]),
     );
+    expect(graph.find((node: { "@type": string }) => node["@type"] === "MobileApplication")).toMatchObject({
+      downloadUrl: "https://apps.apple.com/app/id6822105135",
+      offers: { price: "0", priceCurrency: "USD" },
+    });
     if (path !== "/" && path !== "/404/") {
       const breadcrumb = graph.find((node: { "@type": string }) => node["@type"] === "BreadcrumbList");
       expect(page.breadcrumb["@id"]).toBe(breadcrumb["@id"]);

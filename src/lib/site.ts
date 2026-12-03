@@ -31,7 +31,7 @@ export function asset(path: string): string {
 export const CONTACT_EMAIL = "hello@oncahq.com";
 
 /** Rastro's Apple ID in App Store Connect (App Information → Apple ID). */
-export const APP_STORE_ID = "APPLE_ID";
+export const APP_STORE_ID = "6822105135";
 
 /** Behind every download CTA (header, hero, final CTA, guides). The region-free form,
  *  which opens the visitor's own storefront. */

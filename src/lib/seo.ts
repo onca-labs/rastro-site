@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { COMPANY_URL, LEGAL_ENTITY, SITE_URL } from "./site";
+import { APP_STORE_URL, COMPANY_URL, LEGAL_ENTITY, SITE_URL } from "./site";
 
 /**
  * Page metadata and structured data. Every page builds its `metadata` with
@@ -91,6 +91,8 @@ function siteNodes() {
       url: `${SITE_URL}/`,
       operatingSystem: "iOS 26 or later",
       applicationCategory: "BusinessApplication",
+      downloadUrl: APP_STORE_URL,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description:
         "Local-first inventory for injectables: scan toxins and fillers in, record usage in seconds, and track lots, expiration, and days of supply.",
       publisher: { "@id": ORG_ID },
