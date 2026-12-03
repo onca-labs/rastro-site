@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { COMPARISON_GUIDES, FEATURE_GUIDES, guidePath } from "@/lib/guides";
-import { COMPANY_URL, LEGAL_ENTITY } from "@/lib/site";
+import { COMPANY_URL, GTM_ID, LEGAL_ENTITY } from "@/lib/site";
 import Brand from "./Brand";
+import { CookieSettingsButton } from "./ConsentManager";
 import styles from "./Site.module.css";
 
 export default function SiteFooter() {
@@ -38,6 +39,7 @@ export default function SiteFooter() {
             <p className={styles.footerHead}>Help</p>
             <Link href="/support/">Support</Link>
             <Link href="/privacy/">Privacy</Link>
+            {GTM_ID ? <CookieSettingsButton className={styles.footerButton} /> : null}
           </nav>
         </div>
       </div>

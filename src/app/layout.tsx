@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GoogleTagManager } from "@next/third-parties/google";
+import ConsentManager from "@/components/ConsentManager";
 import { GTM_ID, asset } from "@/lib/site";
 import "./globals.css";
 
@@ -27,7 +27,6 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       <body>
         {/* Fonts via <link>; Next hoists these to <head>. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +36,8 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         />
         {children}
+        {/* GTM loads only after opt-in; see src/lib/consent.ts. */}
+        {GTM_ID ? <ConsentManager gtmId={GTM_ID} /> : null}
       </body>
     </html>
   );
