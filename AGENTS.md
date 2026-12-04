@@ -39,3 +39,8 @@ deploy, and the analytics contract.
   `globals.css`. Light only: white background, no dark mode.
 - Copy voice: plain and specific. Avoid em-dashes in user-facing copy.
 - Never commit secrets: this repo is public.
+
+## Reviews
+
+`.eng/review.md` holds this repo's rules for `/eng:review` and `/eng:work` (the `eng` plugin):
+checklists, the gate, and where worktrees go.
