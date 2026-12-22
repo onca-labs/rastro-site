@@ -7,6 +7,10 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   test: {
+    // Outside a terminal (the gate, CI), name every test that ran: eng's `evidence --test`
+    // looks a test up by name in the gate's log, and the default reporter prints only totals
+    // there. A terminal keeps the compact output.
+    reporters: process.stdout.isTTY ? ["default"] : ["verbose"],
     environment: "jsdom",
     globals: true,
     setupFiles: ["src/test/setup.ts"],
